@@ -124,6 +124,7 @@ img{max-width:100%;display:block}
 .clip .tags{display:flex;flex-wrap:wrap;gap:6px}
 .clip .t{font-family:var(--font-mono);font-size:.66rem;letter-spacing:.04em;color:var(--dim);background:var(--ink-2);border:1px solid var(--line);border-radius:999px;padding:3px 9px;white-space:nowrap}
 .clip .t.role{color:var(--accent);border-color:var(--accent-line)}
+.clip .t.gear{color:var(--tally);border-color:rgba(255,82,71,.45);background:rgba(255,82,71,.08)}
 
 /* placeholder cards while a slot has no video yet */
 .clip.pending .frame{display:grid;place-items:center}
@@ -225,6 +226,8 @@ document.getElementById('yr').textContent = new Date().getFullYear();
    venue  : where it was shot (shown as a tag)
    sport  : shown as a tag
    date   : e.g. "Feb 2026" (shown as a tag)
+   gear   : optional, the replay/production system used, e.g. "3Play"
+            (shown as a red badge next to the role)
 
    Then ONE of the following two:
 
@@ -243,98 +246,108 @@ document.getElementById('yr').textContent = new Date().getFullYear();
    ===================================================================== */
 const HIGHLIGHTS = [
   {
-    title: "Augustana Hockey \u00b7 vs Bemidji State \u00b7 Dec 4",
-    desc: "In-game replay packages I built live on a 3Play during the December 4, 2026 hockey broadcast against Bemidji State, turned around inside stoppages.",
+    title: "Augustana vs Bemidji State \u00b7 Hockey",
+    desc: "Replay packages I built live during Augustana vs. Bemidji State hockey on December 4, 2026, turned around inside stoppages.",
     role: "Replay Comp",
     venue: "Augustana",
     sport: "Hockey",
     date: "Dec 4, 2026",
+    gear: "3Play",
     yt: "mHbqxvzMhZ4"
   },
   {
-    title: "Minnesota vs Cal \u00b7 Nov 28",
-    desc: "In-game replay packages I built live on a 3Play during the November 28, 2026 Minnesota vs. Cal men's basketball broadcast at the Sanford Pentagon.",
+    title: "Minnesota vs Cal \u00b7 Men's Basketball",
+    desc: "Replay packages I built live during Minnesota vs. Cal men's basketball on November 28, 2026, turned around inside stoppages.",
     role: "Replay Comp",
     venue: "Sanford Pentagon",
     sport: "Men's Basketball",
     date: "Nov 28, 2026",
+    gear: "3Play",
     yt: "-XOtMd9fME0"
   },
   {
-    title: "Augustana Football \u00b7 vs Wayne State \u00b7 Nov 15",
-    desc: "In-game replay packages I built live on a 3Play during the November 15, 2026 football broadcast against Wayne State, turned around inside stoppages.",
+    title: "Augustana vs Wayne State \u00b7 Football",
+    desc: "Replay packages I built live during Augustana vs. Wayne State football on November 15, 2026, turned around inside stoppages.",
     role: "Replay Comp",
     venue: "Augustana",
     sport: "Football",
     date: "Nov 15, 2026",
+    gear: "3Play",
     yt: "RXrBbaSr8GI"
   },
   {
-    title: "Dakota State vs Dordt \u00b7 Men's \u00b7 Nov 10",
-    desc: "In-game replay packages I built live on a 3Play during the November 10, 2026 Dakota State vs. Dordt men's basketball broadcast at the Sanford Pentagon.",
+    title: "Dakota State vs Dordt \u00b7 Men's Basketball",
+    desc: "Replay packages I built live during Dakota State vs. Dordt men's basketball on November 10, 2026, turned around inside stoppages.",
     role: "Replay Comp",
     venue: "Sanford Pentagon",
     sport: "Men's Basketball",
     date: "Nov 10, 2026",
+    gear: "3Play",
     yt: "2YwJ6TmQMcs"
   },
   {
-    title: "Dakota State vs Dordt \u00b7 Women's \u00b7 Nov 10",
-    desc: "In-game replay packages I built live on a 3Play during the November 10, 2026 Dakota State vs. Dordt women's basketball broadcast at the Sanford Pentagon.",
+    title: "Dakota State vs Dordt \u00b7 Women's Basketball",
+    desc: "Replay packages I built live during Dakota State vs. Dordt women's basketball on November 10, 2026, turned around inside stoppages.",
     role: "Replay Comp",
     venue: "Sanford Pentagon",
     sport: "Women's Basketball",
     date: "Nov 10, 2026",
+    gear: "3Play",
     yt: "49QVR7K7hfY"
   },
   {
-    title: "Augustana Hockey \u00b7 vs Northern Michigan \u00b7 Oct 30",
-    desc: "In-game replay packages I built live on a 3Play during the October 30, 2026 hockey broadcast against Northern Michigan, turned around inside stoppages.",
+    title: "Augustana vs Northern Michigan \u00b7 Hockey",
+    desc: "Replay packages I built live during Augustana vs. Northern Michigan hockey on October 30, 2026, turned around inside stoppages.",
     role: "Replay Comp",
     venue: "Augustana",
     sport: "Hockey",
     date: "Oct 30, 2026",
+    gear: "3Play",
     yt: "0dQjUz9Uvhk"
   },
   {
-    title: "Augustana Hockey \u00b7 vs Minnesota Duluth \u00b7 Oct 10",
-    desc: "In-game replay packages I built live on a 3Play during the October 10, 2026 hockey broadcast against Minnesota Duluth, turned around inside stoppages.",
+    title: "Augustana vs Minnesota Duluth \u00b7 Hockey",
+    desc: "Replay packages I built live during Augustana vs. Minnesota Duluth hockey on October 10, 2026, turned around inside stoppages.",
     role: "Replay Comp",
     venue: "Augustana",
     sport: "Hockey",
     date: "Oct 10, 2026",
+    gear: "3Play",
     yt: "_Xdb0S9MbB8"
   },
   {
-    title: "Augustana Hockey \u00b7 vs Minnesota Duluth \u00b7 Oct 9",
-    desc: "In-game replay packages I built live on a 3Play during the October 9, 2026 hockey broadcast against Minnesota Duluth, turned around inside stoppages.",
+    title: "Augustana vs Minnesota Duluth \u00b7 Hockey",
+    desc: "Replay packages I built live during Augustana vs. Minnesota Duluth hockey on October 9, 2026, turned around inside stoppages.",
     role: "Replay Comp",
     venue: "Augustana",
     sport: "Hockey",
     date: "Oct 9, 2026",
+    gear: "3Play",
     yt: "Vmy7FozWbcg"
   },
   {
-    title: "Augustana Football \u00b7 vs MSU Moorhead \u00b7 Sep 19",
-    desc: "In-game replay packages I built live on a 3Play during the September 19, 2026 football broadcast against MSU Moorhead, turned around inside stoppages.",
+    title: "Augustana vs MSU Moorhead \u00b7 Football",
+    desc: "Replay packages I built live during Augustana vs. MSU Moorhead football on September 19, 2026, turned around inside stoppages.",
     role: "Replay Comp",
     venue: "Augustana",
     sport: "Football",
     date: "Sep 19, 2026",
+    gear: "3Play",
     yt: "unyAJdx473U"
   },
   {
-    title: "Augustana Football \u00b7 vs Minot State \u00b7 Sep 12",
-    desc: "In-game replay packages I built live on a 3Play during the September 12, 2026 football broadcast against Minot State, turned around inside stoppages.",
+    title: "Augustana vs Minot State \u00b7 Football",
+    desc: "Replay packages I built live during Augustana vs. Minot State football on September 12, 2026, turned around inside stoppages.",
     role: "Replay Comp",
     venue: "Augustana",
     sport: "Football",
     date: "Sep 12, 2026",
+    gear: "3Play",
     yt: "cCLY2STYpOM"
   },
   {
-    title: "Augustana Hockey \u00b7 Replay Builds \u00b7 Oct 31",
-    desc: "In-game replay packages I built live during the October 31, 2025 hockey broadcast, turned around inside stoppages.",
+    title: "Augustana \u00b7 Hockey",
+    desc: "Replay packages I built live during Augustana hockey on October 31, 2025, turned around inside stoppages.",
     role: "Replay Comp",
     venue: "Augustana",
     sport: "Hockey",
@@ -342,8 +355,8 @@ const HIGHLIGHTS = [
     yt: "XyET3m-ACSo"
   },
   {
-    title: "Augustana Hockey \u00b7 Replay Builds \u00b7 Oct 18",
-    desc: "In-game replay packages I built live during the October 18, 2025 hockey broadcast, turned around inside stoppages.",
+    title: "Augustana \u00b7 Hockey",
+    desc: "Replay packages I built live during Augustana hockey on October 18, 2025, turned around inside stoppages.",
     role: "Replay Comp",
     venue: "Augustana",
     sport: "Hockey",
@@ -351,8 +364,8 @@ const HIGHLIGHTS = [
     yt: "ageLStnKvCY"
   },
   {
-    title: "Augustana Hockey \u00b7 Camera 2",
-    desc: "Every saved replay of my Camera 2 angle from the March 17, 2025 hockey broadcast, pulled off the switcher by the replay operator.",
+    title: "Augustana \u00b7 Hockey \u00b7 Camera 2",
+    desc: "Every replay of my Camera 2 angle from Augustana hockey on March 17, 2025, saved off the switcher by the replay operator.",
     role: "Camera Comp",
     venue: "Augustana",
     sport: "Hockey",
@@ -360,8 +373,8 @@ const HIGHLIGHTS = [
     yt: "Ql4gXwP-YO8"
   },
   {
-    title: "Augustana Football \u00b7 Camera 3",
-    desc: "Every saved replay of my Camera 3 angle from the March 17, 2025 football broadcast, pulled off the switcher by the replay operator.",
+    title: "Augustana \u00b7 Football \u00b7 Camera 3",
+    desc: "Every replay of my Camera 3 angle from Augustana football on March 17, 2025, saved off the switcher by the replay operator.",
     role: "Camera Comp",
     venue: "Augustana",
     sport: "Football",
@@ -383,6 +396,7 @@ const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>'
 function tagRow(c){
   return `<div class="tags">
     <span class="t role">${esc(c.role)}</span>
+    ${c.gear ? `<span class="t gear">${esc(c.gear)}</span>` : ''}
     <span class="t">${esc(c.venue)}</span>
     <span class="t">${esc(c.sport)}</span>
     <span class="t">${esc(c.date)}</span>
