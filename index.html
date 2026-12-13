@@ -236,6 +236,8 @@ section{padding:74px 0;border-top:1px solid var(--line-soft)}
 .course .code{font-family:var(--font-mono);font-weight:600;font-size:.82rem;color:var(--text)}
 .course .st{font-family:var(--font-mono);font-size:.62rem;letter-spacing:.08em;text-transform:uppercase;color:var(--faint)}
 .course.ip .st{color:var(--accent)}
+.course.up{border-color:var(--accent-line);border-style:dashed}
+.course.up .st{color:var(--accent)}
 .course .ttl{font-size:.92rem;color:var(--dim);line-height:1.35}
 .course .meta{font-family:var(--font-mono);font-size:.66rem;color:var(--faint);letter-spacing:.04em}
 
@@ -601,11 +603,16 @@ tEl.innerHTML = tHTML + tHTML.replace(/class="chip"/g,'class="chip" aria-hidden=
 
 /* ----- coursework (data-driven) ----- */
 const COURSES = [
-  {code:"CSC 321",title:"Cyber Law and Policy",term:"Fall 2026",status:"in_progress",category:"Major"},
-  {code:"CSC 387",title:"Routing and Switching",term:"Fall 2026",status:"in_progress",category:"Major"},
-  {code:"CSC 388",title:"Computer Forensics Fundamentals",term:"Fall 2026",status:"in_progress",category:"Major"},
-  {code:"CSC 230",title:"Tech Foundations: Ethics",term:"Fall 2026",status:"in_progress",category:"Minor"},
-  {code:"MATH 281",title:"Introduction to Statistics",term:"Fall 2026",status:"in_progress",category:"Major"},
+  {code:"CSC",title:"Advanced Routing and Switching",term:"Spring 2027",status:"upcoming",category:"Major"},
+  {code:"CSC",title:"Unix/Linux Administration",term:"Spring 2027",status:"upcoming",category:"Major"},
+  {code:"CSC",title:"Scripting for Network Administration",term:"Spring 2027",status:"upcoming",category:"Major"},
+  {code:"CSC 404",title:"Foundations of Computation",term:"Spring 2027",status:"upcoming",category:"Major"},
+  {code:"ENGL 201",title:"Composition II",term:"Spring 2027",status:"upcoming",category:"General Education"},
+  {code:"CSC 321",title:"Cyber Law and Policy",term:"Fall 2026",status:"completed",category:"Major"},
+  {code:"CSC 387",title:"Routing and Switching",term:"Fall 2026",status:"completed",category:"Major"},
+  {code:"CSC 388",title:"Computer Forensics Fundamentals",term:"Fall 2026",status:"completed",category:"Major"},
+  {code:"CSC 230",title:"Tech Foundations: Ethics",term:"Fall 2026",status:"completed",category:"Minor"},
+  {code:"MATH 281",title:"Introduction to Statistics",term:"Fall 2026",status:"completed",category:"Major"},
   {code:"SPAN 311",title:"Spanish Language C1 (Universidad de Burgos)",term:"Spring 2026",status:"completed",category:"Minor"},
   {code:"CSC 428",title:"Reverse Engineering",term:"Fall 2025",status:"completed",category:"Major"},
   {code:"CSC 436",title:"Offensive Network Security",term:"Fall 2025",status:"completed",category:"Major"},
@@ -638,17 +645,19 @@ let active = "All";
 
 function renderCourses(){
   const list = active==="All" ? COURSES : COURSES.filter(c=>c.category===active);
+  const up = list.filter(c=>c.status==="upcoming");
   const ip = list.filter(c=>c.status==="in_progress");
   const done = list.filter(c=>c.status==="completed");
-  const ordered = [...ip, ...done];
+  const ordered = [...up, ...ip, ...done];
   cEl.innerHTML = ordered.map(c=>`
-    <div class="course ${c.status==='in_progress'?'ip':''}">
-      <div class="top"><span class="code">${c.code}</span><span class="st">${c.status==='in_progress'?'In progress':'Completed'}</span></div>
+    <div class="course ${c.status==='in_progress'?'ip':''} ${c.status==='upcoming'?'up':''}">
+      <div class="top"><span class="code">${c.code}</span><span class="st">${{in_progress:'In progress',upcoming:'Up next'}[c.status]||'Completed'}</span></div>
       <div class="ttl">${c.title}</div>
       <div class="meta">${c.term} &middot; ${c.category}</div>
     </div>`).join('');
   const total = COURSES.filter(c=>c.status==='completed').length, current = COURSES.filter(c=>c.status==='in_progress').length, majors = COURSES.filter(c=>c.category==='Major').length;
-  sEl.innerHTML = `<b>${total}</b> courses completed &middot; <b>${current}</b> in progress &middot; <b>${majors}</b> in major`;
+  const upcoming = COURSES.filter(c=>c.status==='upcoming').length;
+  sEl.innerHTML = `<b>${total}</b> courses completed` + (current?` &middot; <b>${current}</b> in progress`:'') + (upcoming?` &middot; <b>${upcoming}</b> up next`:'') + ` &middot; <b>${majors}</b> in major`;
 }
 fEl.innerHTML = cats.map(c=>`<button data-c="${c}" class="${c==='All'?'on':''}">${c}</button>`).join('');
 fEl.addEventListener('click', e=>{
