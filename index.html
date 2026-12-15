@@ -37,7 +37,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700;800&amp;family=Inter:wght@400;500;600&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="assets/site.css" />
+<link rel="stylesheet" href="assets/site.css?v=20261214" />
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -229,6 +229,33 @@
         <h3>AI Model Trainer</h3>
         <p>A personal research project on how AI models are trained: building and running training experiments on my own hardware to learn what drives model quality.</p>
         <div class="tags"><span class="t">Python</span><span class="t">Machine Learning</span><span class="t">LLMs</span><span class="t">Local GPU Compute</span></div>
+      </div>
+      <div class="card proj wide">
+        <span class="badge">Running 24/7</span>
+        <h3>Homelab</h3>
+        <p>A Proxmox VE virtualization host I built and run at home for networking and security work. Each service runs in its own VM behind a virtual firewall, and I manage it remotely over Tailscale.</p>
+        <div class="cols">
+          <div>
+            <h4>Hardware</h4>
+            <ul>
+              <li><strong>HPE ProLiant DL380 Gen9</strong> 2U rack server</li>
+              <li><strong>2&times; Intel Xeon E5-2603 v4</strong> (12 cores total)</li>
+              <li><strong>128 GB</strong> registered ECC DDR4</li>
+              <li><strong>~26 TB</strong> raw storage across 8 drives (SSD boot and VM tiers, HDD bulk tier)</li>
+              <li><strong>4&times; 1GbE</strong> Broadcom + <strong>2&times; 10GbE</strong> Emulex network ports</li>
+            </ul>
+          </div>
+          <div>
+            <h4>What runs on it</h4>
+            <ul>
+              <li><strong>Networking test environment:</strong> a pfSense VM routes and firewalls an isolated internal network, where I test segmentation, firewall rules, and routing changes before using them anywhere else.</li>
+              <li><strong>SOC testing:</strong> a dedicated security operations VM (6 vCPU, 16 GB) on the isolated network for log collection, alerting, and detection practice.</li>
+              <li><strong>Pi-hole:</strong> network-wide DNS filtering that blocks ads and tracking domains for every device.</li>
+              <li><strong>Self-hosted cloud storage:</strong> private file sync and backup on the bulk storage tier, without relying on a third-party provider.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="tags"><span class="t">Proxmox VE</span><span class="t">pfSense</span><span class="t">Pi-hole</span><span class="t">Virtualization</span><span class="t">Network Segmentation</span><span class="t">Tailscale</span><span class="t">Linux</span></div>
       </div>
       <div class="card proj">
         <h3>Portfolio Site</h3>
