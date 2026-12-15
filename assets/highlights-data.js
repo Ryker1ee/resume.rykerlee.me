@@ -30,6 +30,16 @@ window.HIGHLIGHTS = [
     yt: "-XOtMd9fME0"
   },
   {
+    title: "South Dakota vs Utah Tech \u00b7 Men's Basketball",
+    desc: "Replay packages I built live during South Dakota vs. Utah Tech men's basketball on November 22, 2026, turned around inside stoppages.",
+    role: "Replay Comp",
+    venue: "Sanford Pentagon",
+    sport: "Men's Basketball",
+    date: "Nov 22, 2026",
+    gear: "3Play",
+    yt: "afT03k2gIZA"
+  },
+  {
     title: "Augustana vs Wayne State \u00b7 Football",
     desc: "Replay packages I built live during Augustana vs. Wayne State football on November 14, 2026, turned around inside stoppages.",
     role: "Replay Comp",
