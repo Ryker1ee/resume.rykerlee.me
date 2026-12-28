@@ -1,41 +1,33 @@
-/* Theme toggle (the initial theme is set inline in <head> to avoid a flash) */
-(function(){
-  var root=document.documentElement, btn=document.getElementById('themeToggle');
-  function sync(){
-    var d=root.dataset.theme==='dark', m=document.querySelector('meta[name="theme-color"]');
-    if(btn) btn.setAttribute('aria-label', d?'Switch to light mode':'Switch to dark mode');
-    if(m) m.content = d ? '#0E2B32' : '#D8E0DD';
-  }
-  if(btn) btn.addEventListener('click', function(){
-    root.dataset.theme = root.dataset.theme==='dark' ? 'light' : 'dark';
-    try{ localStorage.setItem('theme', root.dataset.theme); }catch(e){}
-    sync();
-  });
-  matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function(e){
-    var saved=null; try{ saved=localStorage.getItem('theme'); }catch(_){}
-    if(!saved){ root.dataset.theme = e.matches?'dark':'light'; sync(); }
-  });
-  sync();
-  var y=document.getElementById('yr'); if(y) y.textContent=new Date().getFullYear();
-})();
-
-/* Shared clip helpers (index + highlights) */
+/* Shared by index.html and highlights.html */
+(function(){ var y=document.getElementById('yr'); if(y) y.textContent=new Date().getFullYear(); })();
 window.esc = function(s){ return String(s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); };
-/* "Team vs Team · Sport · Camera N" -> its parts */
-window.clipInfo = function(c){
-  var p=c.title.split(' \u00b7 ');
-  return {match:p[0], job:c.role==='Camera Comp' ? (p[2]||'Camera') : (c.gear?'Replay on '+c.gear:'Replay')};
+
+/* A clip button. "Team vs Team · Sport · Camera N" is split into its parts. */
+window.clipButton = function(c, big){
+  var p=c.title.split(' \u00b7 '), job=c.role==='Camera Comp' ? (p[2]||'Camera') : (c.gear?'replay on '+c.gear:'replay');
+  var img=c.yt ? 'https://i.ytimg.com/vi/'+encodeURIComponent(c.yt)+(big?'/maxresdefault.jpg':'/mqdefault.jpg') : (c.poster||'');
+  return '<button type="button" class="clip-btn" data-clip="'+window.HIGHLIGHTS.indexOf(c)+'">'+(img?'<img src="'+esc(img)+'" alt="" loading="lazy" decoding="async">':'')+
+    '<span class="play"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 3l16 9-16 9z"/></svg></span>'+
+    '<span class="cap"><b>'+esc(p[0])+'</b><span>'+esc(c.sport+', '+job)+'</span><span>'+esc(c.venue+', '+c.date)+'</span></span></button>';
 };
-window.clipFrame = function(c, big){
-  if(c.yt) return '<div class="frame"><img src="https://i.ytimg.com/vi/'+encodeURIComponent(c.yt)+(big?'/maxresdefault.jpg':'/mqdefault.jpg')+'" alt="" loading="lazy" decoding="async"><button type="button" class="play" data-yt="'+esc(c.yt)+'" aria-label="Play: '+esc(c.title)+'"><span><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 3l16 9-16 9z"/></svg></span></button></div>';
-  if(c.mp4) return '<div class="frame"><video controls preload="none"'+(c.poster?' poster="'+esc(c.poster)+'"':'')+' src="'+esc(c.mp4)+'"></video></div>';
-  return '<div class="frame"></div>';
-};
-document.addEventListener('click', function(e){
-  var b=e.target.closest('.play[data-yt]'); if(!b) return;
-  var f=b.closest('.frame'), i=document.createElement('iframe');
-  i.src='https://www.youtube-nocookie.com/embed/'+encodeURIComponent(b.dataset.yt)+'?autoplay=1&rel=0';
-  i.title=b.getAttribute('aria-label').replace(/^Play: /,'');
-  i.allow='autoplay; encrypted-media; picture-in-picture; fullscreen'; i.allowFullscreen=true;
-  f.replaceChildren(i); i.focus();
-});
+
+/* Clips play in a dialog. Closing it (button, Esc, click outside) stops the video. */
+(function(){
+  var d=document.createElement('dialog'); d.className='player';
+  d.innerHTML='<div class="player-bar"><span></span><button type="button">Close</button></div><div class="screen"></div>';
+  document.body.appendChild(d);
+  var name=d.querySelector('span'), screen=d.querySelector('.screen');
+  document.addEventListener('click', function(e){
+    var b=e.target.closest('[data-clip]'); if(!b) return;
+    var c=window.HIGHLIGHTS[b.dataset.clip], v;
+    if(c.yt){
+      v=document.createElement('iframe');
+      v.src='https://www.youtube-nocookie.com/embed/'+encodeURIComponent(c.yt)+'?autoplay=1&rel=0';
+      v.allow='autoplay; encrypted-media; picture-in-picture; fullscreen'; v.allowFullscreen=true;
+    } else { v=document.createElement('video'); v.src=c.mp4; v.controls=v.autoplay=true; }
+    v.title=name.textContent=c.title; d.setAttribute('aria-label',c.title);
+    screen.replaceChildren(v); d.showModal();
+  });
+  d.addEventListener('click', function(e){ if(e.target===d||e.target.tagName==='BUTTON') d.close(); });
+  d.addEventListener('close', function(){ screen.replaceChildren(); });
+})();
